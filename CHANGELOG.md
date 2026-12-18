@@ -1,0 +1,23 @@
+# Changelog
+
+## v1.1.0 (18 Dec 2026)
+### Coding (coding.py)
+Scores revised after checking evidence against the policy texts:
+- OpenAI C4: 1 -> 0 (no statement that reports are reviewed or that reporters are informed; own-account appeals do not count)
+- Mistral AI A2: 1 -> 0 ("glorifies sexual harassment" is not a ban on sexual or explicit content)
+- Mistral AI A1: 0 -> 1 ("privacy or personality rights" of third parties)
+- Midjourney A3: 2 -> 1 (Editor rule on manipulating images of real people is harm-conditioned, not consent-based)
+
+Resulting mean WIPI: 10.50 / 28 (37.5%); previously 10.64.
+
+### Scripts
+- All scripts run without arguments (PyCharm Run button) and read/write text as UTF-8 (fixes UnicodeDecodeError on Windows).
+- 01_extract_snapshots.py: defaults to ./genai-contrib-versions and the two article commits.
+- 02_evidence_search.py: searches all providers by default, saves output/evidence_<snap>.txt, wider A-group keywords (pornography, privacy/publicity/personality rights, defamation, image manipulation) without matching "Privacy Policy" boilerplate.
+- 02_grep_context.py: asks for provider and search term when run without arguments.
+- 04_analysis.py: finds the FMTI Dec2025 folder automatically.
+- 05_reliability.py (new): Krippendorff's alpha (ordinal), Gwet's AC1 and % agreement between coder 1 (coding.py) and a returned coder-2 sheet; writes output/disagreements.xlsx.
+- README: Windows note for the FMTI clone (one file name contains ':').
+
+## v1.0.0 (17 Dec 2026)
+First release: provisional single-coder scores for 14 providers.

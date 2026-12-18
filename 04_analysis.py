@@ -75,8 +75,20 @@ for p in P:
     if ch: print("  changed", p, ch)
 
 # ---------- EA2: FMTI ----------
-if len(sys.argv) > 1:
-    fdir = sys.argv[1]
+def find_fmti():
+    if len(sys.argv) > 1:
+        return sys.argv[1]
+    # look in this folder, its parent, and one level below each, for Dec2025_scores.csv
+    import glob
+    for base in [HERE, os.path.dirname(HERE)]:
+        for pat in ["fmti/Dec2025", "*/Dec2025", "Dec2025", "*/*/Dec2025"]:
+            for d in glob.glob(os.path.join(base, pat)):
+                if os.path.isfile(os.path.join(d, "Dec2025_scores.csv")):
+                    return d
+    return os.path.join(HERE, "fmti", "Dec2025")
+fdir = find_fmti()
+if os.path.isfile(os.path.join(fdir, "Dec2025_scores.csv")):
+    print("FMTI data:", fdir)
     ind = pd.read_csv(os.path.join(fdir, "Dec2025_indicators.csv"))
     sc = pd.read_csv(os.path.join(fdir, "Dec2025_scores.csv")).set_index("Indicator")
     aup = ind[ind.Subdomain.str.strip() == "Acceptable use policy"].Indicator.tolist()
@@ -88,7 +100,8 @@ if len(sys.argv) > 1:
         f = [sc.loc[cols, c].astype(float).sum() for c in fmap.values()]
         r = st.spearmanr(w, f); print(f"EA2 FMTI {lab}: rho={r[0]:.2f}, p={r[1]:.3f}, n={len(w)}")
 else:
-    print("EA2 skipped: pass the FMTI Dec2025 folder as an argument.")
+    print(f"EA2 skipped: Dec2025_scores.csv not found (expected in {fdir}).\n"
+          "  In the MIPI folder run: git clone https://github.com/stanford-crfm/fmti")
 
 # ---------- Coding sheet ----------
 rows = []

@@ -15,9 +15,12 @@ Author: Alvin Armein, Universitas Sumatera Utara
 pip install -r requirements.txt
 git clone https://github.com/OpenTermsArchive/genai-contrib-versions
 git clone https://github.com/stanford-crfm/fmti
+# On Windows the FMTI checkout stops because one file name contains ':'.
+# Only Dec2025 is needed, so restore just that folder:
+#   cd fmti && git checkout HEAD -- Dec2025 && cd ..
 
 # 1. Extract the 14 providers' ToS / AUP / Community Guidelines into data/snap_pre and data/snap_post
-python 01_extract_snapshots.py genai-contrib-versions 2fed4c21 f6b9719f
+python 01_extract_snapshots.py        # defaults: ./genai-contrib-versions and the two article commits
 
 # 2. Search for evidence to support manual coding
 python 02_evidence_search.py snap_post "OpenAI|Google" A,C
@@ -26,7 +29,10 @@ python 02_grep_context.py snap_post OpenAI "likeness|consent" 8
 # 3. Scores are recorded by hand in coding.py (0/1/2 plus an evidence phrase)
 
 # 4. Run the analysis (writes to output/)
-python 04_analysis.py fmti/Dec2025
+python 04_analysis.py                # finds fmti/Dec2025 automatically
+
+# 5. Inter-coder reliability against a returned second-coder sheet
+python 05_reliability.py WIPI_coder2_name.xlsx
 ```
 
 ## Files
@@ -34,6 +40,8 @@ python 04_analysis.py fmti/Dec2025
 |---|---|
 | `data/providers.json` | The 14 providers, their archive folders, and category |
 | `coding.py` | Scores for the 14 indicators (A1–E1), POST and PRE |
+| `CHANGELOG.md` | What changed between versions |
+| `05_reliability.py` | Krippendorff's α (ordinal), Gwet's AC1, % agreement; list of disagreements |
 | `04_analysis.py` | WIPI, H1–H4 (Wilcoxon, Wilson CI, Kruskal–Wallis + Dunn/Holm), EA1, EA2, heatmap |
 
 ## Note

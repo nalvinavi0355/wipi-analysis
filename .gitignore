@@ -3,3 +3,6 @@ __pycache__/
 output/
 genai-contrib-versions/
 fmti/
+policy_texts/
+WIPI_coder2_*.xlsx
+*.rar
