@@ -30,6 +30,7 @@ python 02_grep_context.py snap_post OpenAI "likeness|consent" 8
 
 # 4. Run the analysis (writes to output/)
 python 04_analysis.py                # finds fmti/Dec2025 automatically
+python 05_reliability.py             # needs the coder-2 sheet WIPI_coder2_<name>.xlsx in this folder
 
 # 5. Inter-coder reliability against a returned second-coder sheet
 python 05_reliability.py WIPI_coder2_name.xlsx
@@ -39,10 +40,11 @@ python 05_reliability.py WIPI_coder2_name.xlsx
 | File | Content |
 |---|---|
 | `data/providers.json` | The 14 providers, their archive folders, and category |
+| `coding_coder1.py` | Coder 1 scores before reconciliation (for reliability only) |
 | `coding.py` | Scores for the 14 indicators (A1–E1), POST and PRE |
 | `CHANGELOG.md` | What changed between versions |
 | `05_reliability.py` | Krippendorff's α (ordinal), Gwet's AC1, % agreement; list of disagreements |
 | `04_analysis.py` | WIPI, H1–H4 (Wilcoxon, Wilson CI, Kruskal–Wallis + Dunn/Holm), EA1, EA2, heatmap |
 
 ## Note
-The scores in `coding.py` are a **provisional first-pass coding** from a single coder. Reliability with a second coder (Krippendorff's α) is still to be added.
+The scores in `coding.py` are the **final agreed scores** after independent double coding (α = 0.90) and reconciliation. Run `05_reliability.py WIPI_coder2_michael.xlsx` with the returned coder-2 sheet to reproduce the reliability figures.

@@ -6,7 +6,7 @@
 #         and output/disagreements.xlsx listing every cell to discuss.
 import os, sys
 import numpy as np, pandas as pd
-from coding import C, IND
+from coding_coder1 import C, IND   # coder 1 scores before reconciliation
 
 CATS = [0, 1, 2]
 
@@ -47,7 +47,7 @@ if __name__ == "__main__":
         # No argument (e.g. PyCharm Run button): use the newest returned sheet in this folder,
         # i.e. WIPI_coder2_<name>.xlsx, not the blank WIPI_coder2_sheet.xlsx template.
         import glob
-        cands = [f for f in glob.glob(os.path.join(HERE, "WIPI_coder2_*.xlsx"))
+        cands = [f for f in glob.glob(os.path.join(HERE, "WIPI_coder2_*.xlsx")) + glob.glob(os.path.join(HERE, "data", "WIPI_coder2_*.xlsx"))
                  if os.path.basename(f) != "WIPI_coder2_sheet.xlsx"]
         if not cands:
             sys.exit("No returned coder-2 sheet found.\n"

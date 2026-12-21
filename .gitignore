@@ -6,3 +6,4 @@ fmti/
 policy_texts/
 WIPI_coder2_*.xlsx
 *.rar
+!data/WIPI_coder2_michael.xlsx

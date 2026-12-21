@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.2.0 (21 Dec 2026)
+### Double coding and reconciliation
+- Second coder (Michael) independently coded all 14 providers x 14 indicators (196 cells).
+- Agreement: 89.8% of cells; Krippendorff's alpha (ordinal) = 0.90; Gwet's AC1 = 0.85.
+- 20 disagreements resolved by discussion; 17 in favour of the stricter reading of the codebook.
+- coding.py now holds the FINAL agreed scores; coder 1's pre-reconciliation scores are in coding_coder1.py,
+  which 05_reliability.py uses so that the reliability figures can be reproduced.
+- New decision rules: general removal statements = C2 1; general AI-disclosure duties = D3 1;
+  impersonation/likeness rules = A3 1 at most; model-specific clauses and consent warranties count.
+
+### Results with agreed scores
+Mean WIPI 10.79 / 28. H1 (A2 > A3) supported, p = .021. H2 supported (0/14 name religious clothing).
+H3 (differences by category) not supported, p = .14. H4 supported, p = .003. EA1 p = .027.
+
 ## v1.1.0 (18 Dec 2026)
 ### Coding (coding.py)
 Scores revised after checking evidence against the policy texts:
